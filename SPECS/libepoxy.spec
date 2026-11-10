@@ -1,11 +1,14 @@
 Summary: epoxy runtime library
 Name: libepoxy
 Version: 1.5.10
-Release: 9%{?dist}
+Release: 10%{?dist}
 # SPDX
 License: MIT
 URL: https://github.com/anholt/libepoxy
 Source0: https://download.gnome.org/sources/%{name}/1.5/%{name}-%{version}.tar.xz
+
+# https://github.com/anholt/libepoxy/pull/270
+Patch0001: 0001-test-Fix-dlwrap-on-riscv64.patch
 
 BuildRequires: meson
 BuildRequires: gcc
@@ -58,6 +61,10 @@ xwfb-run -c mutter -- ninja -C %{_vpath_builddir} test || \
 %{_libdir}/pkgconfig/epoxy.pc
 
 %changelog
+* Sun Feb 15 2026 Andrea Bolognani <abologna@redhat.com> - 1.5.10-10
+- Fix riscv64 build
+  Resolves: RHEL-149796
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.5.10-9
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
